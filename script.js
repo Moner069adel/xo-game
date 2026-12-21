@@ -43,6 +43,10 @@ function findWinner(state) {
     return null;
 }
 
+function isDraw(state) {
+    return state.every((cell) => cell !== null);
+}
+
 function handleCellClick(event) {
     const cell = event.target.closest(".cell");
     if (!cell || isGameOver) return;
@@ -55,7 +59,14 @@ function handleCellClick(event) {
 
     const winResult = findWinner(boardState);
     if (winResult) {
+        isGameOver = true;
         updateStatus(`الفائز هو اللاعب: ${winResult.winner}`);
+        return;
+    }
+
+    if (isDraw(boardState)) {
+        isGameOver = true;
+        updateStatus("تعادل! لا يوجد فائز");
         return;
     }
 
