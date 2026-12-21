@@ -1,25 +1,42 @@
 const boardEl = document.getElementById("board");
 const cells = Array.from(document.querySelectorAll(".cell"));
 const statusEl = document.getElementById("status");
-const restartBtn = document.getElementById("restart-btn");
+const newRoundBtn = document.getElementById("new-round-btn");
+const resetScoreBtn = document.getElementById("reset-score-btn");
+
+const scoreXEl = document.getElementById("score-x");
+const scoreOEl = document.getElementById("score-o");
+const scoreDrawsEl = document.getElementById("score-draws");
 
 const WINNING_LINES = [
-    [0, 1, 2], // الصف الأول
-    [3, 4, 5], // الصف الثاني
-    [6, 7, 8], // الصف الثالث
-    [0, 3, 6], // العمود الأول
-    [1, 4, 7], // العمود الثاني
-    [2, 5, 8], // العمود الثالث
-    [0, 4, 8], // القطر الرئيسي
-    [2, 4, 6], // القطر الثانوي
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
 ];
 
 let boardState = Array(9).fill(null);
 let currentPlayer = "X";
 let isGameOver = false;
 
+let scores = {
+    X: 0,
+    O: 0,
+    draws: 0,
+};
+
 function updateStatus(message) {
     statusEl.textContent = message;
+}
+
+function renderScoreboard() {
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+    scoreDrawsEl.textContent = scores.draws;
 }
 
 function renderBoard() {
@@ -66,6 +83,8 @@ function handleCellClick(event) {
     const winResult = findWinner(boardState);
     if (winResult) {
         isGameOver = true;
+        scores[winResult.winner] += 1;
+        renderScoreboard();
         highlightWinningLine(winResult.line);
         updateStatus(`الفائز هو اللاعب: ${winResult.winner}`);
         return;
@@ -73,6 +92,8 @@ function handleCellClick(event) {
 
     if (isDraw(boardState)) {
         isGameOver = true;
+        scores.draws += 1;
+        renderScoreboard();
         updateStatus("تعادل! لا يوجد فائز");
         return;
     }
@@ -81,7 +102,7 @@ function handleCellClick(event) {
     updateStatus(`دور اللاعب: ${currentPlayer}`);
 }
 
-function restartGame() {
+function startNewRound() {
     boardState = Array(9).fill(null);
     currentPlayer = "X";
     isGameOver = false;
@@ -90,8 +111,16 @@ function restartGame() {
     updateStatus(`دور اللاعب: ${currentPlayer}`);
 }
 
-boardEl.addEventListener("click", handleCellClick);
-restartBtn.addEventListener("click", restartGame);
+function resetScoreboard() {
+    scores = { X: 0, O: 0, draws: 0 };
+    renderScoreboard();
+    startNewRound();
+}
 
+boardEl.addEventListener("click", handleCellClick);
+newRoundBtn.addEventListener("click", startNewRound);
+resetScoreBtn.addEventListener("click", resetScoreboard);
+
+renderScoreboard();
 renderBoard();
 updateStatus(`دور اللاعب: ${currentPlayer}`);
