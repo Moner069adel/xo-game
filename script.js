@@ -2,7 +2,7 @@ const boardEl = document.getElementById("board");
 const cells = Array.from(document.querySelectorAll(".cell"));
 const statusEl = document.getElementById("status");
 const newRoundBtn = document.getElementById("new-round-btn");
-const restartBtn = document.getElementById("restart-btn");
+const resetScoreBtn = document.getElementById("reset-score-btn");
 
 const scoreXEl = document.getElementById("score-x");
 const scoreOEl = document.getElementById("score-o");
@@ -111,9 +111,15 @@ function startNewRound() {
     updateStatus(`دور اللاعب: ${currentPlayer}`);
 }
 
+function resetScoreboard() {
+    scores = { X: 0, O: 0, draws: 0 };
+    renderScoreboard();
+    startNewRound();
+}
+
 boardEl.addEventListener("click", handleCellClick);
 newRoundBtn.addEventListener("click", startNewRound);
-restartBtn.addEventListener("click", startNewRound);
+resetScoreBtn.addEventListener("click", resetScoreboard);
 
 renderScoreboard();
 renderBoard();
