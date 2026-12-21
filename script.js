@@ -1,6 +1,7 @@
 const boardEl = document.getElementById("board");
 const cells = Array.from(document.querySelectorAll(".cell"));
 const statusEl = document.getElementById("status");
+const newRoundBtn = document.getElementById("new-round-btn");
 const restartBtn = document.getElementById("restart-btn");
 
 const scoreXEl = document.getElementById("score-x");
@@ -101,7 +102,7 @@ function handleCellClick(event) {
     updateStatus(`دور اللاعب: ${currentPlayer}`);
 }
 
-function restartGame() {
+function startNewRound() {
     boardState = Array(9).fill(null);
     currentPlayer = "X";
     isGameOver = false;
@@ -111,7 +112,8 @@ function restartGame() {
 }
 
 boardEl.addEventListener("click", handleCellClick);
-restartBtn.addEventListener("click", restartGame);
+newRoundBtn.addEventListener("click", startNewRound);
+restartBtn.addEventListener("click", startNewRound);
 
 renderScoreboard();
 renderBoard();
