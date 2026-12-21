@@ -13,13 +13,13 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.25rem;
-    padding: 1.5rem;
+    gap: 0.65rem;
+    padding: 0.75rem;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
@@ -27,36 +27,37 @@ body {
 
 h1 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 1.45rem;
+    line-height: 1.2;
 }
 
 .scoreboard {
     display: grid;
-    grid-template-columns: repeat(3, minmax(95px, 1fr));
-    gap: 0.65rem;
+    grid-template-columns: repeat(3, minmax(76px, 1fr));
+    gap: 0.4rem;
     width: 100%;
-    max-width: 340px;
+    max-width: 288px;
 }
 
 .score-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0.1rem;
+    padding: 0.35rem 0.5rem;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: 0.6rem;
+    border-radius: 0.5rem;
 }
 
 .score-label {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: var(--muted-color);
     font-weight: 600;
 }
 
 .score-value {
-    font-size: 1.35rem;
+    font-size: 1.05rem;
     font-weight: 700;
 }
 
@@ -73,23 +74,23 @@ h1 {
 }
 
 .status {
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--muted-color);
     background-color: var(--surface-color);
-    padding: 0.5rem 1rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 0.5rem;
     border: 1px solid var(--border-color);
 }
 
 .board {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
-    grid-template-rows: repeat(3, 100px);
-    gap: 0.5rem;
+    grid-template-columns: repeat(3, 76px);
+    grid-template-rows: repeat(3, 76px);
+    gap: 0.35rem;
     background-color: var(--surface-color);
-    padding: 0.75rem;
-    border-radius: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.65rem;
     border: 1px solid var(--border-color);
 }
 
@@ -97,12 +98,12 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.5rem;
+    font-size: 1.85rem;
     font-weight: 700;
     line-height: 1;
     background-color: var(--bg-color);
     border: 2px solid var(--border-color);
-    border-radius: 0.5rem;
+    border-radius: 0.45rem;
     cursor: pointer;
     user-select: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
@@ -119,7 +120,7 @@ h1 {
 .cell:hover:not(.taken) {
     background-color: #e8eefc;
     border-color: var(--accent-color);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .cell.win {
@@ -130,21 +131,24 @@ h1 {
 
 .controls {
     display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+    gap: 0.45rem;
     justify-content: center;
+    width: 100%;
+    max-width: 288px;
 }
 
 #new-round-btn,
 #reset-score-btn {
-    padding: 0.65rem 1.4rem;
-    font-size: 1rem;
+    flex: 1 1 0;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.88rem;
     font-weight: 600;
     font-family: inherit;
     color: #ffffff;
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0.45rem;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -154,7 +158,6 @@ h1 {
 
 #new-round-btn:hover {
     background-color: #1d4ed8;
-    transform: translateY(-1px);
 }
 
 #reset-score-btn {
@@ -163,42 +166,37 @@ h1 {
 
 #reset-score-btn:hover {
     background-color: #374151;
-    transform: translateY(-1px);
 }
 
 #new-round-btn:active,
 #reset-score-btn:active {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 
 @media (max-width: 480px) {
     body {
-        padding: 1rem;
-        gap: 1rem;
-    }
-
-    h1 {
-        font-size: 1.6rem;
-    }
-
-    .board {
-        grid-template-columns: repeat(3, 82px);
-        grid-template-rows: repeat(3, 82px);
-        gap: 0.4rem;
+        gap: 0.55rem;
         padding: 0.6rem;
     }
 
-    .cell {
-        font-size: 2rem;
+    h1 {
+        font-size: 1.3rem;
     }
 
-    .controls {
-        width: 100%;
-        max-width: 280px;
+    .board {
+        grid-template-columns: repeat(3, 68px);
+        grid-template-rows: repeat(3, 68px);
+        gap: 0.3rem;
+        padding: 0.45rem;
+    }
+
+    .cell {
+        font-size: 1.65rem;
     }
 
     #new-round-btn,
     #reset-score-btn {
-        flex: 1 1 120px;
+        padding: 0.42rem 0.6rem;
+        font-size: 0.82rem;
     }
 }
