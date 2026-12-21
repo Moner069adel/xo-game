@@ -98,3 +98,14 @@ function handleCellClick(event) {
     currentPlayer = currentPlayer === "X" ? "O" : "X";
     updateStatus(`دور اللاعب: ${currentPlayer}`);
 }
+function restartGame() {
+    boardState = Array(9).fill(null);
+    currentPlayer = "X";
+    isGameOver = false;
+
+    cells.forEach((cell) => cell.classList.remove("win"));
+    renderBoard();
+    updateStatus(`دور اللاعب: ${currentPlayer}`);
+}
+
+restartBtn.addEventListener("click", restartGame);
