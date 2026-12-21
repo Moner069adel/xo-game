@@ -1,0 +1,54 @@
+.cell:hover:not(.taken) {
+    background-color: #e8eefc;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+#restart-btn {
+    padding: 0.65rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#restart-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+#restart-btn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .board {
+        grid-template-columns: repeat(3, 82px);
+        grid-template-rows: repeat(3, 82px);
+        gap: 0.4rem;
+        padding: 0.6rem;
+    }
+
+    .cell {
+        font-size: 2rem;
+    }
+
+    #restart-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}
