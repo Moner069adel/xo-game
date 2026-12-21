@@ -47,6 +47,12 @@ function isDraw(state) {
     return state.every((cell) => cell !== null);
 }
 
+function highlightWinningLine(line) {
+    line.forEach((index) => {
+        cells[index].classList.add("win");
+    });
+}
+
 function handleCellClick(event) {
     const cell = event.target.closest(".cell");
     if (!cell || isGameOver) return;
@@ -60,6 +66,7 @@ function handleCellClick(event) {
     const winResult = findWinner(boardState);
     if (winResult) {
         isGameOver = true;
+        highlightWinningLine(winResult.line);
         updateStatus(`الفائز هو اللاعب: ${winResult.winner}`);
         return;
     }
