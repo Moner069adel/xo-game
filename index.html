@@ -9,6 +9,21 @@
 <body>
     <h1>لعبة إكس أو</h1>
 
+    <section class="scoreboard" aria-label="لوحة النقاط">
+        <div class="score-item score-x">
+            <span class="score-label">اللاعب X</span>
+            <span class="score-value" id="score-x">0</span>
+        </div>
+        <div class="score-item score-draw">
+            <span class="score-label">التعادلات</span>
+            <span class="score-value" id="score-draws">0</span>
+        </div>
+        <div class="score-item score-o">
+            <span class="score-label">اللاعب O</span>
+            <span class="score-value" id="score-o">0</span>
+        </div>
+    </section>
+
     <div class="status" id="status" aria-live="polite">دور اللاعب: X</div>
 
     <div class="board" id="board">
